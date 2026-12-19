@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Информатика · ЕГЭ 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17243a;--sub:#54657b;--stroke:#dbe2ea;--accent:#503fc2;--tint:#eeeaff;--green:#00694e;--soft:#f5f7fb;--bg:white}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button,a,input,textarea{border-radius:8px}
+button,a{cursor:pointer;transition:background .12s}
+button{border:1px solid var(--stroke);background:var(--bg);padding:8px 13px;font-size:14px;font-weight:550}
+button:hover,a:hover{background:var(--tint);color:var(--accent)}
+:focus-visible{outline:3px solid #9487ff;outline-offset:2px}
+a{color:var(--accent);text-decoration:none;font-size:14px;font-weight:550;padding:4px 6px}
+header,.row,.between,.brand,.links{display:flex;align-items:center;gap:10px}
+header,.between{justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--stroke);padding:0 28px;background:var(--bg);position:sticky;top:0;z-index:4}
+.brand{font-size:19px;font-weight:740;letter-spacing:-.6px}
+.brand small{border-left:1px solid var(--stroke);margin-left:5px;padding-left:14px;font-size:14px;letter-spacing:0;font-weight:500;color:var(--sub)}
+.logo{width:34px;height:34px;background:var(--accent);border-radius:10px;display:grid;place-items:center}
+.shell{display:grid;grid-template-columns:310px minmax(0,1fr)}
+aside{background:var(--soft);border-right:1px solid var(--stroke);height:calc(100dvh - 68px);position:sticky;top:68px;display:flex;flex-direction:column;padding:22px 14px 0}
+#meter{margin:0 9px 18px;font-size:13px;font-weight:600;color:var(--sub)}
+.track{margin-top:9px;height:5px;border-radius:4px;background:var(--stroke)}
+#fill{height:100%;background:var(--accent);border-radius:4px}
+.search{display:flex;align-items:center;gap:9px;background:var(--bg);border-radius:9px;padding:0 10px;margin:0 6px;border:1px solid var(--stroke)}
+.search:focus-within{border-color:var(--accent)}
+.search input{min-width:0;width:100%;border:0;outline:0;background:transparent;padding:10px 0;font-size:14px}
+.filters{display:flex;gap:5px;margin:12px 6px}
+.filters button{padding:5px 10px;border:0;background:none;color:var(--sub);font-size:13px}
+.filters button.active{background:var(--bg);box-shadow:0 1px 4px #19245618;color:var(--accent)}
+nav{overflow:auto;padding-bottom:24px;scrollbar-width:thin}
+nav a{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:500;padding:10px;margin:2px 0}
+nav a b{font:600 13px ui-monospace,monospace;color:var(--sub);min-width:20px}
+nav a[aria-current],nav a[aria-current] b{color:var(--accent);background:var(--tint);font-weight:650}
+nav i{margin-left:auto;color:var(--green);font-style:normal}
+main{width:min(100%,938px);margin:0 auto;padding:32px clamp(22px,4.2vw,68px) 65px;min-width:0}
+main>*{min-width:0}
+#num{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(28px,3vw,39px);line-height:1.14;letter-spacing:-1.1px;margin:15px 0 12px}
+h2{font-size:18px;margin:22px 0 6px;letter-spacing:-.3px}
+p{margin:6px 0 12px}
+#intro{color:var(--sub);font-size:17px}
+#done[aria-pressed=true]{color:var(--green);background:#d7f6ec;border-color:#96ebcd}
+.links{flex-wrap:wrap;gap:4px 8px;margin:10px 0 20px}
+.links a{background:var(--soft);font-size:13px;border:1px solid var(--stroke);padding:5px 10px}
+.links a:hover{border-color:var(--accent)}
+.hint{border-left:3px solid var(--accent);background:var(--soft);padding:13px 17px;border-radius:0 10px 10px 0;margin:18px 0 23px;font-size:15px}
+.hint b{display:block;color:var(--accent);margin-bottom:3px}
+.panel{color:#e5e9f8;background:#182337;border-radius:14px;overflow:hidden}
+.bar{padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid #354057}
+.bar a,.bar button{color:#dbe2fa;background:transparent;border:0;font-weight:550;padding:6px 10px;font-size:13px}
+.bar button:hover,.bar .current,.bar a:hover{background:#374360;color:#fff}
+.bar .current:only-child{background:transparent}
+pre{margin:0;overflow:auto;tab-size:4;padding:18px 22px;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace}
+.kw{color:#c6a9ff}.num{color:#ffcb90}.str{color:#91e2c6}.cm{color:#a1b3d0}
+details{border:1px solid var(--stroke);border-radius:10px;padding:12px 16px;margin:14px 0}
+summary{font-weight:600;cursor:pointer}
+details pre{white-space:pre-wrap;padding:10px 0;overflow-wrap:anywhere}
+form{margin-top:25px;padding-top:20px;border-top:1px solid var(--stroke)}
+form h2{margin:0 0 10px}
+textarea{background:var(--bg);width:100%;resize:vertical;border:1px solid var(--stroke);padding:10px 12px;min-height:46px;display:block;margin-bottom:10px}
+.primary,.primary:hover{color:white;background:var(--accent)}
+.primary:hover{filter:brightness(1.13)}
+#answer{margin-top:10px;font-weight:600;white-space:pre-wrap}
+small,#empty{color:var(--sub)}#empty{padding:12px}
+footer{padding-top:22px;margin-top:22px;border-top:1px solid var(--stroke)}
+#menu,#shade,#manual:not([open]){display:none}
+header button,header a{white-space:nowrap}
+#manual{margin-top:0}
+@media(max-width:480px){header .brand{font-size:0;gap:0}header #menu{font-size:14px}header{gap:4px}}
+[hidden]{display:none!important}
+@media(max-width:860px){
+header{height:58px;padding:0 14px}.brand{font-size:16px}header .row{gap:5px}.logo{display:none}.brand small{display:none}
+.shell{display:block}main{padding:21px 17px 40px}#menu{display:block}
+aside{display:none;position:fixed;top:58px;left:0;z-index:3;height:calc(100dvh - 58px);width:min(340px,91vw)}
+body.open aside{display:flex}body.open{overflow:hidden}body.open #shade{display:block;position:fixed;inset:58px 0 0 0;background:#10182f66;z-index:2}
+pre{font-size:13px;padding:15px}.bar{padding:8px}.bar .row{gap:1px;flex-wrap:wrap}
+#num{font-size:12px}#done{font-size:13px}header a{font-size:13px}
+}
+@media(prefers-color-scheme:dark){
+:root{--ink:#eff2fc;--sub:#b3bed1;--stroke:#38445b;--accent:#b9acff;--tint:#342c58;--green:#84e2bc;--soft:#192235;--bg:#111928}
+.logo,.primary,.primary:hover{background:#5846c3}.panel{border:1px solid var(--stroke)}#done[aria-pressed=true]{background:#164435}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><button id="menu" aria-expanded="false" aria-controls="side">☰ Задания</button>
+<span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 6 5 6m10-12 5 6-5 6M15 5l-4 16"/></svg></span>
+Информатика <small>ЕГЭ 2027 · Проект демоверсии</small></div>
+<div class="row"><a id="pdf" target="_blank">PDF ↗</a><button id="help">Запуск</button></div>
+</header>
+<div id="shade"></div>
+<div class="shell">
+<aside id="side">
+<div id="meter"><div class="between"><span>Решено</span><span id="count"></span></div><div class="track"><div id="fill"></div></div></div>
+<label class="search"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg>
+<input id="search" type="search" aria-label="Номер или тема" placeholder="Номер или тема"></label>
+<div class="filters"><button class="active">Все</button><button>Остались</button><button>С файлами</button></div>
+<nav aria-label="Задания"></nav>
+</aside>
+<main>
+<details id="manual"><summary>Как запустить программу</summary>
+<p>Открой папку нужного номера внутри tasks. Запусти выбранный файл .py в Python 3.8 или новее. Для заданий с данными оставь скрипт рядом с исходными файлами. В браузере можно читать и копировать код, а также проверять свой ответ.</p>
+<p>Это проект демоверсии 2027. В утверждённой версии отличаются № 10, 13 и 23. Отметки хранятся только в этом браузере, если он разрешает локальное хранение.</p>
+<small>GID и Эльдар · Материалы ФИПИ · Часть решений подготовлена с ChatGPT</small></details>
+<div class="between"><span id="num"></span><button id="done"></button></div>
+<h1></h1><p id="intro"></p><div class="links" id="links"></div>
+<h2>Как решить</h2><div id="idea"></div>
+<div class="hint"><b>Что менять в своём варианте</b><span id="edit"></span></div>
+<div class="panel"><div class="bar"><div class="row" id="tabs"></div><div class="row"><a id="source">Файл ↗</a><button id="copy">Копировать</button></div></div><pre tabindex="0"><code></code></pre></div>
+<div id="notes"></div>
+<form><h2 id="checktitle">Проверить себя</h2><textarea rows="1" aria-labelledby="checktitle" placeholder="Введи ответ"></textarea>
+<div class="row"><button class="primary">Проверить</button><button type="button" id="reveal">Показать ответ</button></div>
+<div id="answer" aria-live="polite"></div></form>
+<footer class="between"><a id="back"></a><a id="next"></a></footer>
+</main></div>
+<script>
+const data=/*DATA*/;
+const $=s=>document.querySelector(s), tasks=data.tasks;
+const key='egy-progress-2027-v1';
+let done=new Set(), current, filter=0, expected, showing=false;
+try { done=new Set(JSON.parse(localStorage.getItem(key)||'[]')); } catch {}
+const isDone=t=>done.has(t.id);
+const url=t=>'#'+t.id;
+function link(label,href){
+  const a=document.createElement('a');
+  a.textContent=label; a.href=href;return a;
+}
+function menu(open){
+  document.body.classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',open);
+  if(open){ $('#search').focus(); $('nav a[aria-current]')?.scrollIntoView({block:'nearest'}); }
+}
+$('#menu').onclick=()=>menu(!document.body.classList.contains('open'));
+$('#shade').onclick=()=>menu(false);
+$('#help').onclick=()=>{
+  menu(false);
+  $('#manual').open=!$('#manual').open;
+  window.scrollTo(0,0);
+};
+$('#pdf').href=data.pdf;
+function list(){
+  const nav=$('nav'), raw=$('#search').value.toLowerCase().trim().replace(/^№\s*/,'');
+  const q=raw.replace(/ё/g,'е');
+  nav.replaceChildren();
+  let total=0;
+  tasks.forEach(t=>{
+    if(isDone(t)) total+=t.numbers.length;
+    if(filter===1 && isDone(t) || filter===2 && !t.files.length)return;
+    const desc=[t.title,t.intro,t.idea,t.edit,...Object.keys(t.code)].join(' ').toLowerCase().replace(/ё/g,'е');
+    if(q && (/^\d+$/.test(q) ? !t.numbers.includes(Number(q)) : !desc.includes(q)))return;
+    const a=link('',url(t)), number=document.createElement('b');
+    number.textContent=t.id.replace('-','–'); a.append(number,t.title);
+    if(isDone(t)){let mark=document.createElement('i');mark.textContent='✓';a.append(mark)}
+    if(t===current)a.setAttribute('aria-current','page');
+    a.onclick=()=>{
+      menu(false);
+      if(innerWidth<=860){$('#search').value='';filter=0;$('.filters .active').classList.remove('active');$('.filters button').classList.add('active')}
+      if(current===t){window.scrollTo(0,0);list()}
+    };
+    nav.append(a);
+  });
+  if(!nav.children.length){
+    const empty=document.createElement('div'); empty.id='empty';
+    empty.textContent='Ничего не найдено. Попробуй другую тему или сбрось фильтр.';
+    const reset=document.createElement('button');reset.textContent='Сбросить';
+    reset.onclick=()=>{$('#search').value='';$('.filters button').click()};
+    nav.append(empty,reset);
+  }
+  $('#count').textContent=total+' из 27';$('#fill').style.width=100*total/27+'%';
+  $('#done').textContent=isDone(current)?'✓ Решено':'Отметить решённым';
+  $('#done').setAttribute('aria-pressed',isDone(current));
+}
+$('#search').oninput=list;
+$('#search').onkeydown=e=>{if(e.key==='Enter')$('nav a')?.click()};
+document.querySelectorAll('.filters button').forEach((b,i)=>b.onclick=()=>{
+  $('.filters .active').classList.remove('active');b.classList.add('active');filter=i;list();
+});
+$('#done').onclick=()=>{
+  if(isDone(current))done.delete(current.id);else done.add(current.id);
+  try{localStorage.setItem(key,JSON.stringify([...done]))}catch{}
+  list();
+};
+function resetAnswer(){
+  $('#answer').textContent='';showing=false;$('#reveal').textContent='Показать ответ';
+}
+function tab(i){
+  const file=Object.keys(current.code)[i];
+  document.querySelectorAll('#tabs button').forEach((b,j)=>{
+    b.classList.toggle('current',i===j);b.setAttribute('aria-pressed',i===j);
+  });
+  $('code').innerHTML=current.code[file];
+  $('.panel pre').scrollLeft=0;
+  $('#source').href='tasks/'+current.id+'/'+file;
+  $('#source').target='_blank';
+  $('#copy').textContent='Копировать';
+  const game=current.id==='19-21';
+  expected=game?(i===0?current.answers.join('\n'):current.answers[2]):current.answers[i]||current.answers[0];
+  const multi=expected.includes('\n');
+  $('#checktitle').textContent='Проверить себя'+(Object.keys(current.code).length>1?' · '+file:'');
+  $('textarea').rows=expected.split('\n').length;
+  $('textarea').placeholder=multi?'Каждый ответ с новой строки, числа через пробел':'Введи ответ';
+  $('textarea').value='';resetAnswer();
+}
+function render(){
+  const hash=location.hash.slice(1);
+  current=tasks.find(t=>t.id===hash || t.numbers.includes(Number(hash)))||tasks[0];
+  const t=current,base='tasks/'+t.id+'/',i=tasks.indexOf(t);
+  $('#manual').open=false;
+  $('#num').textContent='Задание '+t.id.replace('-','–')+' / 27';
+  $('h1').textContent=t.title; document.title=t.title+' · ЕГЭ 2027';
+  $('#intro').textContent=t.intro;$('#edit').textContent=t.edit;
+  $('#idea').replaceChildren(...t.idea.split('\n\n').map(s=>{
+    const p=document.createElement('p');p.textContent=s;return p;
+  }));
+  const pdf=link('Условие · стр. '+t.pages+' ↗',data.pdf+'#page='+t.page);
+  pdf.target='_blank';
+  $('#links').replaceChildren(pdf,...t.files.map(f=>{
+    let a=link(f,base+f);a.target='_blank';return a;
+  }));
+  $('#tabs').replaceChildren(...Object.keys(t.code).map((f,j)=>{
+    const b=document.createElement('button');b.textContent=f;b.onclick=()=>tab(j);return b;
+  }));
+  $('#notes').replaceChildren(...Object.entries(t.notes).map(([name,s])=>{
+    const d=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('pre');
+    head.textContent='Подробный разбор Эльдара '+name.slice(5,-4);p.textContent=s;
+    d.append(head,p);return d;
+  }));
+  for (const [selector,direction] of [['#back',-1],['#next',1]]){
+    const a=$(selector),other=tasks[i+direction];
+    a.hidden=!other;
+    if(other){a.href=url(other);a.textContent=direction<0?'← № '+other.id:'№ '+other.id+' →'}
+  }
+  tab(0);list();menu(false);
+  $('nav a[aria-current]')?.scrollIntoView({block:'nearest'});
+  window.scrollTo(0,0);
+}
+$('#copy').onclick=async()=>{
+  const text=$('code').textContent;
+  try {await navigator.clipboard.writeText(text);$('#copy').textContent='Скопировано ✓'}
+  catch {
+    const range=document.createRange();range.selectNodeContents($('code'));
+    const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+    $('#copy').textContent=document.execCommand('copy')?'Скопировано ✓':'Код выделен';
+  }
+  setTimeout(()=>$('#copy').textContent='Копировать',1800);
+};
+const normalize=s=>(current.id==='19-21'?s.replace(/^(19|20|21):\s*/gm,''):s).trim().replace(/\s+/g,' ').toLowerCase();
+$('form').onsubmit=e=>{
+  e.preventDefault();resetAnswer();
+  const got=normalize($('textarea').value);
+  $('#answer').textContent=!got?'Сначала введи ответ.':got===normalize(expected)?'Верно!':'Пока не совпало. Проверь порядок и значения.';
+};
+$('textarea').oninput=resetAnswer;
+$('#reveal').onclick=()=>{
+  if(showing){resetAnswer();return}
+  showing=true;$('#reveal').textContent='Скрыть ответ';$('#answer').textContent=expected;
+};
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('open')){menu(false);$('#menu').focus()}
+    else $('#manual').open=false;
+  }
+  if(e.target.matches('input,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='/'){e.preventDefault();if(innerWidth<=860)menu(true);$('#search').focus()}
+});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

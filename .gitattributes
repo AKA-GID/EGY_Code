@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.ods binary
+*.pdf binary
+demo_*.txt -text whitespace=cr-at-eol
+demo_24.txt -diff
+index.html linguist-generated=true
